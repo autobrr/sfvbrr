@@ -157,8 +157,9 @@ jobs:
           ./sfvbrr zip ./test/zip/TEST.FOLDER.v0.1.X64-GRP --cpuprofile=./cpu3.pprof
 
           echo "Merging profiles..."
+          # Keep the Go runtime's function start-line metadata for the PGO compiler.
           if [ -f "cpu1.pprof" ] && [ -f "cpu2.pprof" ] && [ -f "cpu3.pprof" ]; then \
-            go tool pprof -proto cpu1.pprof cpu2.pprof cpu3.pprof> default.pgo; \
+            go tool pprof -symbolize=none -proto cpu1.pprof cpu2.pprof cpu3.pprof> default.pgo; \
             rm cpu1.pprof cpu2.pprof cpu3.pprof; \
             echo "Profile generated at default.pgo"; \
           else \

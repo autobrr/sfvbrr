@@ -73,8 +73,9 @@ profile:
 	@${BUILD_DIR}/${BINARY_NAME} zip ./test/zip/TEST.FOLDER.v0.1.X64-GRP --cpuprofile=./cpu3.pprof
 
 	@echo "Merging profiles..."
+	@# Keep Go function start-line metadata when merging profiles for PGO.
 	@if [ -f "cpu1.pprof" ] && [ -f "cpu2.pprof" ] && [ -f "cpu3.pprof" ]; then \
-		go tool pprof -proto cpu1.pprof cpu2.pprof cpu3.pprof> cpu.pprof; \
+		go tool pprof -symbolize=none -proto cpu1.pprof cpu2.pprof cpu3.pprof> cpu.pprof; \
 		rm cpu1.pprof cpu2.pprof cpu3.pprof; \
 		echo "Profile generated at cpu.pprof"; \
 	else \
